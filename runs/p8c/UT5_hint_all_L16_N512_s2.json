@@ -1,0 +1,467 @@
+{
+ "args": {
+  "task": "group",
+  "pool_pairs": 262144,
+  "cache_dir": "runs/cache",
+  "group": "UT5",
+  "L": 16,
+  "target": "hint_all",
+  "fixed_length": 0,
+  "k": 8,
+  "K": 16,
+  "K_top": 0,
+  "m": 3,
+  "D": 2,
+  "zipf": 1.0,
+  "n_top": 8,
+  "flat": 0,
+  "b": 5,
+  "deep": 2,
+  "reuse_s": 1.25,
+  "gen_test": 0,
+  "n_sub": 1,
+  "regime": "top",
+  "src_seed": 0,
+  "n_train": 512,
+  "n_test": 2048,
+  "n_val": 1024,
+  "steps": 20000,
+  "bs": 128,
+  "lr": 0.001,
+  "wd": 0.1,
+  "d": 128,
+  "layers": 4,
+  "heads": 4,
+  "eval_every": 1000,
+  "seed": 2,
+  "device": "cuda",
+  "compile": "reduce-overhead",
+  "epochs": 0.0,
+  "min_steps": 5000,
+  "patience": 0,
+  "arch": "gpt",
+  "dump_preds": 0,
+  "save_model": "",
+  "gen_eval": 1,
+  "out": "runs/p8c/UT5_hint_all_L16_N512_s2.json"
+ },
+ "meta": {
+  "group": "UT5",
+  "growth": "poly",
+  "degree": 20,
+  "n_gens": 4,
+  "target": "hint_all",
+  "test_overlap_frac": 0.095703125,
+  "fixedL_n": 2048,
+  "fixedL_overlap_frac": 0.0,
+  "novel_n": 1852,
+  "novel_overlap_frac": 0.0,
+  "fixedL_gen": {
+   "exact": 0.552734375,
+   "top_acc": 0.552734375,
+   "n": 2048,
+   "n_top_nonzero": 777,
+   "top_acc_nonzero": 0.036036036036036036,
+   "field_acc": [
+    0.55273
+   ]
+  }
+ },
+ "n_params": 804352,
+ "device": "cuda",
+ "seconds": 307.2456941604614,
+ "steps_run": 20000,
+ "best": {
+  "nll_bits_per_seq": 3.4722076132379938,
+  "nll_bits_per_tok": 1.6712294223058546,
+  "exact": 0.8505859375,
+  "excess_bits_per_seq": 3.4722076132379938,
+  "val_nll_bits_per_seq": 3.2708945251490893,
+  "val_exact": 0.8603515625,
+  "fixedL_exact": 0.552734375,
+  "fixedL_nll_bits_per_seq": 11.141659560002122,
+  "novel_exact": 0.8347732181425486,
+  "novel_nll_bits_per_seq": 3.839765913264835,
+  "fixedL_field_exact": [
+   0.55273
+  ],
+  "train_loss_bits_per_tok": 1.3628812763672971e-08,
+  "step": 13000
+ },
+ "best_nll": {
+  "nll_bits_per_seq": 3.1275209732789953,
+  "nll_bits_per_tok": 1.5053261934842261,
+  "exact": 0.8408203125,
+  "excess_bits_per_seq": 3.1275209732789953,
+  "val_nll_bits_per_seq": 2.999079729078739,
+  "val_exact": 0.8466796875,
+  "fixedL_exact": 0.51318359375,
+  "fixedL_nll_bits_per_seq": 10.028973084755956,
+  "novel_exact": 0.8239740820734341,
+  "novel_nll_bits_per_seq": 3.4584807418115524,
+  "fixedL_field_exact": [
+   0.51318
+  ],
+  "train_loss_bits_per_tok": 1.1760078720742687e-05,
+  "step": 1000
+ },
+ "final": {
+  "nll_bits_per_seq": 3.5293061112984225,
+  "nll_bits_per_tok": 1.6987118486343524,
+  "exact": 0.857421875,
+  "excess_bits_per_seq": 3.5293061112984225,
+  "val_nll_bits_per_seq": 3.40662564096713,
+  "val_exact": 0.8583984375,
+  "fixedL_exact": 0.5556640625,
+  "fixedL_nll_bits_per_seq": 11.2872050377743,
+  "novel_exact": 0.8423326133909287,
+  "novel_nll_bits_per_seq": 3.9028448050892517,
+  "fixedL_field_exact": [
+   0.55566
+  ],
+  "train_loss_bits_per_tok": 2.6310777223277953e-08,
+  "step": 20000
+ },
+ "history": [
+  {
+   "nll_bits_per_seq": 3.1275209732789953,
+   "nll_bits_per_tok": 1.5053261934842261,
+   "exact": 0.8408203125,
+   "excess_bits_per_seq": 3.1275209732789953,
+   "val_nll_bits_per_seq": 2.999079729078739,
+   "val_exact": 0.8466796875,
+   "fixedL_exact": 0.51318359375,
+   "fixedL_nll_bits_per_seq": 10.028973084755956,
+   "novel_exact": 0.8239740820734341,
+   "novel_nll_bits_per_seq": 3.4584807418115524,
+   "fixedL_field_exact": [
+    0.51318
+   ],
+   "train_loss_bits_per_tok": 1.1760078720742687e-05,
+   "step": 1000
+  },
+  {
+   "nll_bits_per_seq": 4.012200890200176,
+   "nll_bits_per_tok": 1.9311368797015185,
+   "exact": 0.849609375,
+   "excess_bits_per_seq": 4.012200890200176,
+   "val_nll_bits_per_seq": 4.044377382324075,
+   "val_exact": 0.8525390625,
+   "fixedL_exact": 0.53759765625,
+   "fixedL_nll_bits_per_seq": 13.001384152096003,
+   "novel_exact": 0.8336933045356372,
+   "novel_nll_bits_per_seq": 4.436806376539228,
+   "fixedL_field_exact": [
+    0.5376
+   ],
+   "train_loss_bits_per_tok": 1.9396537335820677e-08,
+   "step": 2000
+  },
+  {
+   "nll_bits_per_seq": 3.604967642771054,
+   "nll_bits_per_tok": 1.7351289617849865,
+   "exact": 0.83544921875,
+   "excess_bits_per_seq": 3.604967642771054,
+   "val_nll_bits_per_seq": 3.4832189744421362,
+   "val_exact": 0.8447265625,
+   "fixedL_exact": 0.52490234375,
+   "fixedL_nll_bits_per_seq": 12.106522991230733,
+   "novel_exact": 0.8180345572354212,
+   "novel_nll_bits_per_seq": 3.986510717067417,
+   "fixedL_field_exact": [
+    0.5249
+   ],
+   "train_loss_bits_per_tok": 3.215609160436338e-07,
+   "step": 3000
+  },
+  {
+   "nll_bits_per_seq": 3.279791488647861,
+   "nll_bits_per_tok": 1.5786164438897343,
+   "exact": 0.8388671875,
+   "excess_bits_per_seq": 3.279791488647861,
+   "val_nll_bits_per_seq": 3.320496385449734,
+   "val_exact": 0.8408203125,
+   "fixedL_exact": 0.54345703125,
+   "fixedL_nll_bits_per_seq": 10.174550035353242,
+   "novel_exact": 0.8218142548596112,
+   "novel_nll_bits_per_seq": 3.6269268528778613,
+   "fixedL_field_exact": [
+    0.54346
+   ],
+   "train_loss_bits_per_tok": 0.002442462673577652,
+   "step": 4000
+  },
+  {
+   "nll_bits_per_seq": 4.210302288275543,
+   "nll_bits_per_tok": 2.026486271771636,
+   "exact": 0.8447265625,
+   "excess_bits_per_seq": 4.210302288275543,
+   "val_nll_bits_per_seq": 3.820793744826993,
+   "val_exact": 0.8447265625,
+   "fixedL_exact": 0.52978515625,
+   "fixedL_nll_bits_per_seq": 13.056671758834172,
+   "novel_exact": 0.82829373650108,
+   "novel_nll_bits_per_seq": 4.655867158565999,
+   "fixedL_field_exact": [
+    0.52979
+   ],
+   "train_loss_bits_per_tok": 2.7997168570016655e-08,
+   "step": 5000
+  },
+  {
+   "nll_bits_per_seq": 3.409736807121238,
+   "nll_bits_per_tok": 1.6411612176226311,
+   "exact": 0.83935546875,
+   "excess_bits_per_seq": 3.409736807121238,
+   "val_nll_bits_per_seq": 3.1161106553205142,
+   "val_exact": 0.84765625,
+   "fixedL_exact": 0.5166015625,
+   "fixedL_nll_bits_per_seq": 11.282564257923417,
+   "novel_exact": 0.822354211663067,
+   "novel_nll_bits_per_seq": 3.770567000608277,
+   "fixedL_field_exact": [
+    0.5166
+   ],
+   "train_loss_bits_per_tok": 4.075848231415972e-06,
+   "step": 6000
+  },
+  {
+   "nll_bits_per_seq": 3.810197463750708,
+   "nll_bits_per_tok": 1.8339093785573328,
+   "exact": 0.84716796875,
+   "excess_bits_per_seq": 3.810197463750708,
+   "val_nll_bits_per_seq": 3.5471578244666566,
+   "val_exact": 0.8525390625,
+   "fixedL_exact": 0.529296875,
+   "fixedL_nll_bits_per_seq": 12.330486710386221,
+   "novel_exact": 0.8309935205183585,
+   "novel_nll_bits_per_seq": 4.213483479598966,
+   "fixedL_field_exact": [
+    0.5293
+   ],
+   "train_loss_bits_per_tok": 1.4983335531469453e-08,
+   "step": 7000
+  },
+  {
+   "nll_bits_per_seq": 4.429587993336239,
+   "nll_bits_per_tok": 2.1320320118337523,
+   "exact": 0.83154296875,
+   "excess_bits_per_seq": 4.429587993336239,
+   "val_nll_bits_per_seq": 4.126080148373565,
+   "val_exact": 0.8349609375,
+   "fixedL_exact": 0.5,
+   "fixedL_nll_bits_per_seq": 14.184762376152817,
+   "novel_exact": 0.8137149028077754,
+   "novel_nll_bits_per_seq": 4.898400429944774,
+   "fixedL_field_exact": [
+    0.5
+   ],
+   "train_loss_bits_per_tok": 2.99666633747153e-08,
+   "step": 8000
+  },
+  {
+   "nll_bits_per_seq": 4.340535806676104,
+   "nll_bits_per_tok": 2.0891697607691326,
+   "exact": 0.8359375,
+   "excess_bits_per_seq": 4.340535806676104,
+   "val_nll_bits_per_seq": 4.084587614026403,
+   "val_exact": 0.8466796875,
+   "fixedL_exact": 0.53564453125,
+   "fixedL_nll_bits_per_seq": 13.832569424409924,
+   "novel_exact": 0.8185745140388769,
+   "novel_nll_bits_per_seq": 4.799830048270409,
+   "fixedL_field_exact": [
+    0.53564
+   ],
+   "train_loss_bits_per_tok": 8.204575367750112e-07,
+   "step": 9000
+  },
+  {
+   "nll_bits_per_seq": 3.9110315798821764,
+   "nll_bits_per_tok": 1.8824424619503402,
+   "exact": 0.841796875,
+   "excess_bits_per_seq": 3.9110315798821764,
+   "val_nll_bits_per_seq": 3.587150670098294,
+   "val_exact": 0.849609375,
+   "fixedL_exact": 0.54736328125,
+   "fixedL_nll_bits_per_seq": 12.386528976996376,
+   "novel_exact": 0.8250539956803455,
+   "novel_nll_bits_per_seq": 4.324919845496191,
+   "fixedL_field_exact": [
+    0.54736
+   ],
+   "train_loss_bits_per_tok": 1.0991371498663877e-08,
+   "step": 10000
+  },
+  {
+   "nll_bits_per_seq": 5.136784093337125,
+   "nll_bits_per_tok": 2.4724168797072696,
+   "exact": 0.82568359375,
+   "excess_bits_per_seq": 5.136784093337125,
+   "val_nll_bits_per_seq": 4.500256782462997,
+   "val_exact": 0.8349609375,
+   "fixedL_exact": 0.50927734375,
+   "fixedL_nll_bits_per_seq": 15.65222601445374,
+   "novel_exact": 0.8072354211663066,
+   "novel_nll_bits_per_seq": 5.6804137421243786,
+   "fixedL_field_exact": [
+    0.50928
+   ],
+   "train_loss_bits_per_tok": 6.59481674861944e-08,
+   "step": 11000
+  },
+  {
+   "nll_bits_per_seq": 3.697672138996237,
+   "nll_bits_per_tok": 1.779749128240727,
+   "exact": 0.85107421875,
+   "excess_bits_per_seq": 3.697672138996237,
+   "val_nll_bits_per_seq": 3.454261051637809,
+   "val_exact": 0.8603515625,
+   "fixedL_exact": 0.55517578125,
+   "fixedL_nll_bits_per_seq": 11.681471137293666,
+   "novel_exact": 0.8353131749460043,
+   "novel_nll_bits_per_seq": 4.089068778376267,
+   "fixedL_field_exact": [
+    0.55518
+   ],
+   "train_loss_bits_per_tok": 9.846333603657867e-09,
+   "step": 12000
+  },
+  {
+   "nll_bits_per_seq": 3.4722076132379938,
+   "nll_bits_per_tok": 1.6712294223058546,
+   "exact": 0.8505859375,
+   "excess_bits_per_seq": 3.4722076132379938,
+   "val_nll_bits_per_seq": 3.2708945251490893,
+   "val_exact": 0.8603515625,
+   "fixedL_exact": 0.552734375,
+   "fixedL_nll_bits_per_seq": 11.141659560002122,
+   "novel_exact": 0.8347732181425486,
+   "novel_nll_bits_per_seq": 3.839765913264835,
+   "fixedL_field_exact": [
+    0.55273
+   ],
+   "train_loss_bits_per_tok": 1.3628812763672971e-08,
+   "step": 13000
+  },
+  {
+   "nll_bits_per_seq": 3.4812809879408886,
+   "nll_bits_per_tok": 1.6755965836199622,
+   "exact": 0.8525390625,
+   "excess_bits_per_seq": 3.4812809879408886,
+   "val_nll_bits_per_seq": 3.282402056300971,
+   "val_exact": 0.8583984375,
+   "fixedL_exact": 0.55419921875,
+   "fixedL_nll_bits_per_seq": 11.107568986965445,
+   "novel_exact": 0.8369330453563715,
+   "novel_nll_bits_per_seq": 3.8497762396061304,
+   "fixedL_field_exact": [
+    0.5542
+   ],
+   "train_loss_bits_per_tok": 3.401149163305743e-08,
+   "step": 14000
+  },
+  {
+   "nll_bits_per_seq": 3.462718986424591,
+   "nll_bits_per_tok": 1.6666623934659373,
+   "exact": 0.85009765625,
+   "excess_bits_per_seq": 3.462718986424591,
+   "val_nll_bits_per_seq": 3.3080816458145508,
+   "val_exact": 0.857421875,
+   "fixedL_exact": 0.55419921875,
+   "fixedL_nll_bits_per_seq": 11.114092288912671,
+   "novel_exact": 0.8342332613390929,
+   "novel_nll_bits_per_seq": 3.829164448007412,
+   "fixedL_field_exact": [
+    0.5542
+   ],
+   "train_loss_bits_per_tok": 4.1692757399846945e-08,
+   "step": 15000
+  },
+  {
+   "nll_bits_per_seq": 3.4809363347085593,
+   "nll_bits_per_tok": 1.6754306964707708,
+   "exact": 0.85302734375,
+   "excess_bits_per_seq": 3.4809363347085593,
+   "val_nll_bits_per_seq": 3.3440765827442314,
+   "val_exact": 0.8564453125,
+   "fixedL_exact": 0.5537109375,
+   "fixedL_nll_bits_per_seq": 11.170809587427462,
+   "novel_exact": 0.8374730021598272,
+   "novel_nll_bits_per_seq": 3.8494194071790786,
+   "fixedL_field_exact": [
+    0.55371
+   ],
+   "train_loss_bits_per_tok": 4.012928024668902e-08,
+   "step": 16000
+  },
+  {
+   "nll_bits_per_seq": 3.5068971158563005,
+   "nll_bits_per_tok": 1.6879260383721983,
+   "exact": 0.85546875,
+   "excess_bits_per_seq": 3.5068971158563005,
+   "val_nll_bits_per_seq": 3.3775839626118325,
+   "val_exact": 0.857421875,
+   "fixedL_exact": 0.55517578125,
+   "fixedL_nll_bits_per_seq": 11.229222978845062,
+   "novel_exact": 0.8401727861771058,
+   "novel_nll_bits_per_seq": 3.878094755801888,
+   "fixedL_field_exact": [
+    0.55518
+   ],
+   "train_loss_bits_per_tok": 2.4012669802335566e-08,
+   "step": 17000
+  },
+  {
+   "nll_bits_per_seq": 3.519713864937875,
+   "nll_bits_per_tok": 1.6940949460382533,
+   "exact": 0.857421875,
+   "excess_bits_per_seq": 3.519713864937875,
+   "val_nll_bits_per_seq": 3.3939260980621184,
+   "val_exact": 0.857421875,
+   "fixedL_exact": 0.55517578125,
+   "fixedL_nll_bits_per_seq": 11.268593075297925,
+   "novel_exact": 0.8423326133909287,
+   "novel_nll_bits_per_seq": 3.8921558552661026,
+   "fixedL_field_exact": [
+    0.55518
+   ],
+   "train_loss_bits_per_tok": 1.433188543628305e-08,
+   "step": 18000
+  },
+  {
+   "nll_bits_per_seq": 3.526414566989466,
+   "nll_bits_per_tok": 1.697320101808326,
+   "exact": 0.857421875,
+   "excess_bits_per_seq": 3.526414566989466,
+   "val_nll_bits_per_seq": 3.403578108393841,
+   "val_exact": 0.8583984375,
+   "fixedL_exact": 0.55517578125,
+   "fixedL_nll_bits_per_seq": 11.279544242574266,
+   "novel_exact": 0.8423326133909287,
+   "novel_nll_bits_per_seq": 3.899660414442779,
+   "fixedL_field_exact": [
+    0.55518
+   ],
+   "train_loss_bits_per_tok": 2.834170606009616e-08,
+   "step": 19000
+  },
+  {
+   "nll_bits_per_seq": 3.5293061112984225,
+   "nll_bits_per_tok": 1.6987118486343524,
+   "exact": 0.857421875,
+   "excess_bits_per_seq": 3.5293061112984225,
+   "val_nll_bits_per_seq": 3.40662564096713,
+   "val_exact": 0.8583984375,
+   "fixedL_exact": 0.5556640625,
+   "fixedL_nll_bits_per_seq": 11.2872050377743,
+   "novel_exact": 0.8423326133909287,
+   "novel_nll_bits_per_seq": 3.9028448050892517,
+   "fixedL_field_exact": [
+    0.55566
+   ],
+   "train_loss_bits_per_tok": 2.6310777223277953e-08,
+   "step": 20000
+  }
+ ]
+}
