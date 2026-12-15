@@ -194,5 +194,5 @@ python mathlib/analyze_graph.py                                # Mathlib statist
 | Tab. chaingen (`tab:chaingen`), Fig. chain right | `runs/p6` | `gen_nll_bits_per_seq` (`best_nll`); ref. `meta.gen_ref_bits` | median of 2 seeds | `make_figures.py` |
 | Tab. protocol (`tab:protocol`) | `runs/p1`, `p3A` | `fixedL_exact` (`best`); N\* | median | `analyze_p3.py` |
 | Tab. capacity (`tab:cap`) | `runs/p1`, `p2cap` | `fixedL_exact` (`best`); N\* | median of 3 seeds | (median-seed `nstar_table`) |
-| Probes (text, §"Exposing the lower layers") | `runs/p4probe`, `p8probe` (`.pt`, not in the repository) | R² | median over seeds | `probe_ut4.py`; values in `runs/p8probe_table.md` |
+| Probes (text, §"Supervising the lower layers") | `runs/p4probe`, `p8probe` (`.pt`, not in the repository) | R² | median over seeds | `probe_ut4.py`; values in `runs/p8probe_table.md` |
 | Mathlib statistics, `fig:mathlib` | `mathlib/out/mathlib_stats.json` | depth, wrapped/unwrapped length, reuse | — | `mathlib/analyze_graph.py` |
