@@ -25,14 +25,16 @@ Compressible?* by Masahito Yamazaki (preprint; link to be added).
 | `ccl/export_data.py` | Writes datasets to readable JSONL files and checks them against run JSONs. See `DATA.md`. |
 | `ccl/train.py` | Trains one config and writes a JSON file (best/final/history). Since 2026-12-14 it builds its data through `ccl/datasets.py`; the paper runs used the earlier self-contained version, kept as `_archive/train_v20261203.py`. Both give identical results (checked on 2026-12-15 for all task types, including `--eq_one_side`, `--flat 2`, `--gen_eval` and `--eq_pipe_eval`). |
 | `ccl/analyze.py` | Tables, N\*(L) estimates and figures for a run directory. |
-| `DATA_GENERATION.md` | Complete, reproducible data-generation procedures (paper Appendix E). |
-| `TRAINING.md` | Complete model and training procedures (paper Appendix F). |
-| `EVALUATION.md` | Complete evaluation, selection, aggregation and table/figure sources (paper Appendix G). |
+| `ccl/analyze_e1_cost.py` | E1: N_2, the integrated learning curve C and their scaling with the description length (`runs/e1_cost.md`). |
+| `ccl/analyze_p9.py` | Package-9 tables (`runs/p9_tables.md`). |
+| `DATA_GENERATION.md` | Complete, reproducible data-generation procedures (paper appendix on data generation). |
+| `TRAINING.md` | Complete model and training procedures (paper appendix on model and training). |
+| `EVALUATION.md` | Complete evaluation, selection, aggregation and table/figure sources (paper appendix on evaluation). |
 | `tests/test_groups.py` | Correctness tests. Run `python -m tests.test_groups`. |
 | `pilot_sweep.sh` | Small local pilot (Apple M2, MPS). Validates the pipeline only. |
 | `make_sweep.py` | Full sweep, emitted as one command per line. |
 | `gpuq_multi.py` | Minimal multi-GPU job runner (one command per line in `queue/*.txt`; resumable). Used on a6000 for packages 9 and C6. |
-| `queue_p9.py` | Writes the package-9 job files. |
+| `queue_p9.py` | Writes the package-9 job files. Package 10 (`runs/p10a`) lists its commands in `runs/p10a/cmds.txt`. |
 | `queue_c6.py` | Writes the C6 (larger-model) job files. |
 | `check_eq_leak.py` | Majority-label lookup that bounds how much of the T-eq label is visible in one word. |
 
@@ -40,7 +42,7 @@ Compressible?* by Masahito Yamazaki (preprint; link to be added).
 
 Dependencies: `torch`, `numpy`, `matplotlib`.
 
-On the local Mac, use the arm64 venv at `~/.venvs/ccl`. The conda `py310` env is x86_64 and runs under Rosetta: there the CPU is very slow and MPS is broken.
+Python >= 3.8 and PyTorch >= 2.0. The sweep scripts call the interpreter at `~/.venvs/ccl/bin/python`; change `PY` at the top of a script to use another one.
 
 ## Reproduce
 

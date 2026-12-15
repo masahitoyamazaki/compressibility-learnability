@@ -270,7 +270,7 @@ python -m ccl.train --task chain --D 4 --K 16 --K_top 1024 --b 5 --deep 2 --reus
 ## 6. Regenerating a dataset without training
 
 ```python
-# run from Compressibility-Learnability/research with Python >= 3.8
+# run from the repository root with Python >= 3.8
 import random
 from ccl.data import (MacroSource, macro_vocab, build_macro_dataset,
                       group_vocab, build_group_dataset, eq_pool, build_eq_dataset,

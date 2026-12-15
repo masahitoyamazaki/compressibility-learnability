@@ -2,8 +2,8 @@
 
 How every reported number is obtained from trained models: evaluation sets, metrics, checkpoint
 selection, aggregation over seeds and N, baselines and auxiliary analyses, and which runs and
-quantity enter each table/figure. Mirrors Appendix G ("Evaluation: complete procedures") of
-`paper/main.tex`. Data: `DATA_GENERATION.md` (App. E). Model and training: `TRAINING.md` (App. F).
+quantity enter each table/figure. Mirrors the appendix "Evaluation: complete procedures" of the
+paper. Data: `DATA_GENERATION.md`. Model and training: `TRAINING.md`.
 If this file and the code disagree, the code is authoritative.
 
 ---
@@ -102,8 +102,8 @@ T-eq with the second word removed (train and test); accuracy above 0.5 = label l
 - **κ**: least-squares slope of log N\* vs log L over L with finite, non-floor N\* (≥ 3 points);
   report the fitted L-range (κ is range-sensitive).
 - **N_2 (E1)**: N where the median-seed excess curve falls to 2 bits/sample, interpolated linearly in
-  log N **and** log(excess) between the bracketing grid points. (No script; this reproduces the
-  values, e.g. (D,K_top)=(3,1024): 6.0k hier / 11.5k flat.)
+  log N **and** log(excess) between the bracketing grid points (`ccl/analyze_e1_cost.py`, also used
+  for the block-flat table in `runs/p9_tables.md`), e.g. (D,K_top)=(3,1024): 6.0k hier / 11.5k flat.
 - **Plot conventions**: Fig. N\*: floor plotted at N_min; censored = open marker at N_max + upward
   arrow. Fig. E1: excess < 0.05 drawn at 0.05. Fig. scaffold: band = min..max over seeds.
 
@@ -135,19 +135,28 @@ D ≥ 3): concatenate samples from `random.Random(123)` into a stream of ≥ 2,0
 (cross-sample transitions included). Plug-in H1, H2|1, H3|2 from empirical counts. Over the
 codebook: number of distinct length-m prefixes, number of distinct aligned length-m blocks.
 
-### 5.3 Linear probes (`python -m ccl.probe_ut4 'runs/p8probe/*.pt'`)
+### 5.3 E1 cost versus description length (`python -m ccl.analyze_e1_cost > runs/e1_cost.md`)
+For every E1 source of generator seed 0 (28 hierarchical and flat sources): N_2 as in §4, and
+C = ∫₀^{2^17} excess(N) dN by the trapezoidal rule on the grid of N, with the excess at N = 2^8
+extended down to N = 0. Least-squares fits of log N_2 and log C against log B (B = description
+bits) give N_2 ∝ B^0.35 and C ∝ B^0.48; C/B for every source is listed.
+
+### 5.4 Linear probes (`python -m ccl.probe_ut4 'runs/p8probe/*.pt'`)
 6000 fixed-length UT4 words, `build_group_dataset(G, 6000, L, 4242, vocab, True, target)`.
 Features: hidden state after each block (before final LN) at the last input position (token before
 the first target) + constant 1. For each weight w ∈ {1,2,3}: ridge `β = (HᵀH + 1e-2·I)⁻¹HᵀY`
 (penalty on all coefficients incl. intercept) on words 0..3999; R² on 4000..5999 pooled over that
 weight's coordinates. Report best layer per model, median (min..max) over seeds.
+The probed model checkpoints (`*.pt`) are not in this repository (size); the resulting R² values are
+in `runs/p4probe_table.md` and `runs/p8probe_table.md`.
 
 ---
 
 ## 6. Rebuilding the paper's numbers
 
+From the repository root:
+
 ```bash
-cd Compressibility-Learnability/research
 python -m ccl.analyze_nstar runs/p1 --metric fixedL_exact      # Table N*(L), seed mean
 python -m ccl.analyze_nstar runs/p2eq --metric exact           # Table T-eq, seed mean
 python -m ccl.analyze_p3 > runs/p3_tables.md                   # protocol calibration, E1 (median)
@@ -155,8 +164,11 @@ python -m ccl.analyze_p4                                       # LSTM, scratchpa
 python -m ccl.analyze_p5 > runs/p5_tables.md                   # chain-source variants (median)
 python -m ccl.analyze_cov                                      # coverage baselines vs measured
 python -m ccl.analyze_e1_local --src_seeds 0,1,2               # E1 local statistics
+python -m ccl.analyze_e1_cost > runs/e1_cost.md                # E1 N_2 and cost vs description length
+python -m ccl.analyze_p9 > runs/p9_tables.md                   # package 9 (top first, T-eq pairs, seeds)
 python -m ccl.probe_ut4 'runs/p8probe/*.pt'                    # probes
 python make_figures.py                                         # all figures
+python mathlib/analyze_graph.py                                # Mathlib statistics (needs the extracted graph)
 ```
 
 ---
@@ -165,15 +177,22 @@ python make_figures.py                                         # all figures
 
 | Paper item | Runs | Quantity (checkpoint) | Aggregation | Script |
 |---|---|---|---|---|
-| Tab. E1 (`tab:e1`), Fig. E1 (`fig:e1`) | `runs/p3C`, `p4f`, `p4g` | test excess (`best_nll`); N_2 | median of 2 seeds | `analyze_p3.py`, `make_figures.py` |
+| Tab. E1 (`tab:e1`), Fig. E1 (`fig:e1`) | `runs/p3C`, `p4f`, `p4g`, `p9h` (block-flat) | test excess (`best_nll`); N_2 | median of 2 seeds | `analyze_e1_cost.py`, `analyze_p3.py`, `make_figures.py` |
+| E1 cost vs description length (text) | `runs/p3C`, `p4f`, `p4g` | N_2, C, C/B | median of 2 seeds | `analyze_e1_cost.py` |
+| E1 generator seeds, block-flat (text, appendix) | `runs/p9f`, `p9h` | test excess (`best_nll`) | median of 2 seeds | `analyze_p9.py` |
 | Tab. N\*(L) (`tab:p1`) | `runs/p1` | `fixedL_exact` (`best`); N\* | seed mean, 3 seeds | `analyze_nstar.py` |
 | Fig. N\* (`fig:nstar`) | `runs/p4i`, `p3B` (nf), `p7a`, `p7b`, `p7c` | `fixedL_exact` (`best`); N\* | median | `make_figures.py` |
 | Tab. coverage (`tab:coverage`) | `runs/p1`; `runs/cov` | as above; coverage curves | median | `analyze_cov.py` |
 | Tab. LSTM (`tab:lstm`) | `runs/p4a`; Protocol II panel | `fixedL_exact` (`best`); N\* | median of 2–3 seeds | `analyze_p4.py` |
-| Tab./Fig. scaffold (`tab:scaffold`, `fig:scaffold`) | `runs/p8a`–`p8d` | `meta.fixedL_gen.top_acc_nonzero` (`best` weights) | median of 3 seeds | `make_figures.py` |
+| Scratchpad (appendix) | `runs/p4e` | answer field of `best.fixedL_field_exact` (teacher-forced; the prefix states are given) | seed mean | `analyze_nstar.py` (field columns) |
+| Single-entry targets (`fig:coord`) | `runs/p8b` (corner), `p9g` (weight 1, 2) | `fixedL_exact` (`best`); `meta.fixedL_gen` | median of 3 seeds | `analyze_p9.py`, `make_figures.py` |
+| Tab./Fig. scaffold (`tab:scaffold`, `fig:scaffold`) | `runs/p8a`–`p8d`, `p9a` (top first), `p10a` (top only, seeds 3–5) | `meta.fixedL_gen.top_acc_nonzero` (`best` weights) | median of 3 seeds | `make_figures.py` |
 | Tab. T-eq (`tab:teq`) | `runs/p2eq` | test `exact` (`best`); N\* | seed mean, 3 seeds | `analyze_nstar.py --metric exact` |
+| Tab./Fig. T-eq pipeline vs direct (`tab:teqpipe`, `fig:teqpipe`) | `runs/p9b`, `p9c` (one-sided control) | `meta.eq_pipe.acc` (pipeline), test `exact` (direct) | median of 3 seeds | `analyze_p9.py`, `make_figures.py` |
 | Tab. chain (`tab:chain`), Fig. chain left | `runs/p4h` | test excess (`best_nll`) | median of 2 seeds | `analyze_p5.py`-style, `make_figures.py` |
+| Chain source, other library seeds (appendix) | `runs/p9e` | `gen_nll_bits_per_seq` (`best_nll`) | median of 2 seeds | `analyze_p9.py` |
 | Tab. chaingen (`tab:chaingen`), Fig. chain right | `runs/p6` | `gen_nll_bits_per_seq` (`best_nll`); ref. `meta.gen_ref_bits` | median of 2 seeds | `make_figures.py` |
 | Tab. protocol (`tab:protocol`) | `runs/p1`, `p3A` | `fixedL_exact` (`best`); N\* | median | `analyze_p3.py` |
 | Tab. capacity (`tab:cap`) | `runs/p1`, `p2cap` | `fixedL_exact` (`best`); N\* | median of 3 seeds | (median-seed `nstar_table`) |
-| Probes (text, §"Exposing the lower layers") | `runs/p4probe`, `p8probe` (`.pt`) | R² | median over seeds | `probe_ut4.py` |
+| Probes (text, §"Exposing the lower layers") | `runs/p4probe`, `p8probe` (`.pt`, not in the repository) | R² | median over seeds | `probe_ut4.py`; values in `runs/p8probe_table.md` |
+| Mathlib statistics, `fig:mathlib` | `mathlib/out/mathlib_stats.json` | depth, wrapped/unwrapped length, reuse | — | `mathlib/analyze_graph.py` |

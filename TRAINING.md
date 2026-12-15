@@ -10,7 +10,7 @@ A **run** = one invocation of `python -m ccl.train …` = one configuration and 
 It regenerates its data, trains, evaluates, and writes one JSON file (`--out`).
 
 Requirements: Python >= 3.8, PyTorch >= 2.0 (`torch.compile`, fused AdamW), NumPy; matplotlib for
-analysis. Run from `Compressibility-Learnability/research/`.
+analysis. Run from the repository root.
 
 ---
 
@@ -127,8 +127,9 @@ baselines, probes, tables, figures), is specified in **`EVALUATION.md`**.
 - Packages 1–8: one NVIDIA H100 NVL (host `gpu-ut`), several runs sharing the GPU (package 1 with
   NVIDIA MPS, `run_p1.sh`; later via `gpuq.py`, up to ~10 concurrent jobs, `queue/P`).
 - Package 9: 3× NVIDIA RTX A6000 (host `a6000`) via `gpuq_multi.py`.
+- Package 10: the H100 NVL as for packages 1–8 (commands in `runs/p10a/cmds.txt`).
 - On CUDA: `torch.set_float32_matmul_precision("high")` (TF32); packages 1–8 compile the loss with
-  `torch.compile(mode="reduce-overhead")` (`--compile reduce-overhead`), package 9 does not; AdamW
+  `torch.compile(mode="reduce-overhead")` (`--compile reduce-overhead`), as does package 10; package 9 does not; AdamW
   fused.
 - Data, initialization and batch order are fully determined by the seeds. Runs are **not** bitwise
   reproducible across GPU types / software versions (TF32, nondeterministic CUDA kernels).
@@ -149,8 +150,7 @@ baselines, probes, tables, figures), is specified in **`EVALUATION.md`**.
 ## 6. Reproducing a run
 
 ```bash
-cd Compressibility-Learnability/research
-# one Protocol II T-nf run (package 3 calibration cell UT4, L=16, N=2^15, seed 0)
+# from the repository root; one Protocol II T-nf run (package 3 calibration cell UT4, L=16, N=2^15, seed 0)
 python -m ccl.train --task group --group UT4 --L 16 --n_train 32768 --lr 1e-3 --steps 40000 \
   --eval_every 1000 --patience 0 --epochs 0 --seed 0 --device cuda --compile reduce-overhead --out run.json
 # a whole package: generate its queue and run it

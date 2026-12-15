@@ -1,16 +1,16 @@
-"""Package 9: experiments requested by the referee report of 2026-12-03 (run on a6000, 3x RTX A6000).
+"""Package 9: controls and robustness checks (run on a6000, 3x RTX A6000).
 Protocol II (20k steps, lr 1e-3, no early stopping), as in packages 3-8.
-  a  (comment 4) UT4 L=8,16, target 'topfirst': the top coordinate is output FIRST and the same
+  a  UT4 L=8,16, target 'topfirst': the top coordinate is output FIRST and the same
      auxiliary targets as byweight (weight-1 and weight-2 layers) AFTER it. Separates the effect of the
      auxiliary loss during training from the use of earlier output tokens as context during generation.
-  b  (comment 5) T-eq on identical evaluation pairs, two ways: (i) T-nf models whose greedy normal forms
+  b  T-eq on identical evaluation pairs, two ways: (i) T-nf models whose greedy normal forms
      of the two words are compared (--eq_pipe_eval), (ii) direct yes/no models, both under Protocol II.
-  c  (comment 5) one-sided control: T-eq with only the first word as input (--eq_one_side).
-  e  (comment 6) chain source with other generator seeds (src_seed 1, 2), novel-statement test.
-  f  (comment 6) E1 with other generator seeds (src_seed 1, 2).
-  h  (comment 6) E1 block-flat control (--flat 2): same level-1 macros as the hierarchical source, random
+  c  one-sided control: T-eq with only the first word as input (--eq_one_side).
+  e  chain source with other generator seeds (src_seed 1, 2), novel-statement test.
+  f  E1 with other generator seeds (src_seed 1, 2).
+  h  E1 block-flat control (--flat 2): same level-1 macros as the hierarchical source, random
      top codewords over them (no reuse above level 1), full N grid, src_seed 0 (compare p3C / p4g).
-  g  (comment 3) single-coordinate targets in UT4 (one weight-1 and one weight-2 entry; the top-only
+  g  single-coordinate targets in UT4 (one weight-1 and one weight-2 entry; the top-only
      target 'center' exists in p8b), same input and the same one-integer output format.
 """
 PY = "~/.venvs/ccl/bin/python -m ccl.train"

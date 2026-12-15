@@ -307,7 +307,7 @@ class MacroSource:
         rng = random.Random(self.seed)
         for attempt in range(1000):
             if self.flat == 2:
-                # block-flat control (referee 2026-12-03): the same level-1 macros as the hierarchical
+                # block-flat control: the same level-1 macros as the hierarchical
                 # source (same random stream), but each top codeword is an independent random string of
                 # m^(D-1) level-1 macros, so there is no reuse above level 1. Local statistics up to the
                 # block length match the hierarchical source; only deeper reuse is removed.

@@ -1,4 +1,4 @@
-"""Package-9 tables (referee report of 2026-12-03). Standard library only.
+"""Package-9 tables (controls and robustness checks).
 
     python3 -m ccl.analyze_p9 [--base BASE_RUNS_DIR] > runs/p9_tables.md
 
@@ -6,7 +6,8 @@ P9 runs are read from runs/p9*. Baselines from earlier packages (p3C, p4g, p6, p
 (default: runs). All numbers are medians over seeds. N* is the smallest N at which the seed-median curve
 reaches the threshold, log-linearly interpolated (same rule as ccl.analyze.n_star).
 """
-import argparse, glob, json, math, os
+import argparse
+import math, glob, json, math, os
 from collections import defaultdict
 from statistics import median
 
@@ -58,7 +59,7 @@ def top_nz(r):
 
 
 def section_a(base):
-    print("## A. UT4: top coordinate first, auxiliary layers after (p9a; comment 4)\n")
+    print("## A. UT4: top coordinate first, auxiliary layers after (p9a)\n")
     print("N* at which the greedily generated top coordinate is correct on 90% of fixed-length test words with a")
     print("nonzero top coordinate (the metric of tab:scaffold). '> (x)' = not reached; x = median accuracy at the largest N.\n")
     key = lambda r: (r["args"]["target"], r["args"]["L"])
@@ -81,7 +82,7 @@ def section_a(base):
 
 
 def section_g(base):
-    print("## G. UT4: single-coordinate targets (p9g; comment 3)\n")
+    print("## G. UT4: single-coordinate targets (p9g)\n")
     print("Same input, output = one integer. Metric: exact match of the generated integer on the fixed-length test")
     print("(all words, including zeros). 'center' (top, weight 3) is from P8.\n")
     key = lambda r: (r["args"]["target"], r["args"]["L"])
@@ -101,7 +102,7 @@ def section_g(base):
 
 
 def section_bc():
-    print("## B. T-eq on identical evaluation pairs (p9b; comment 5)\n")
+    print("## B. T-eq on identical evaluation pairs (p9b)\n")
     print("Both arms: Protocol II, the same test pairs. 'pipeline' = a T-nf model generates the normal form of each")
     print("word greedily and the two outputs are compared. 'direct' = a yes/no model. Accuracy; chance = 0.5.\n")
     pipe = load("runs/p9b/*_nfpipe_*.json", lambda r: (r["args"]["group"], r["args"]["L"]),
@@ -115,7 +116,7 @@ def section_bc():
             p, d = dict(med_curve(pipe[(G, L)])), dict(med_curve(dire[(G, L)]))
             print(f"| {G} | {L} | {nstar_cell(pipe[(G, L)])} | {nstar_cell(dire[(G, L)])} | "
                   f"{p[2**13]:.2f} / {d[2**13]:.2f} | {p[2**17]:.2f} / {d[2**17]:.2f} |")
-    print("\n## C. One-sided control (p9c; comment 5)\n")
+    print("\n## C. One-sided control (p9c)\n")
     print("T-eq with only the first word as input. Any accuracy above 0.5 would mean the pair construction leaks the label.\n")
     one = load("runs/p9c/*.json", lambda r: (r["args"]["group"], r["args"]["L"]), lambda r: r["best"]["exact"])
     allv = [v for d in one.values() for vs in d.values() for v in vs]
@@ -129,7 +130,7 @@ def section_bc():
 
 
 def section_e(base):
-    print("## E. Chain source, other generator seeds (p9e; comment 6)\n")
+    print("## E. Chain source, other generator seeds (p9e)\n")
     print("NLL (bits) of 2048 novel top-level statements, best-NLL checkpoint, median of seeds. top / all = training on")
     print("top-level statements only / on all levels at the same token budget. src 0 is P6.\n")
     key = lambda r: (r["meta"]["D"], r["meta"]["n_sub"], r["args"].get("src_seed", 0), r["meta"]["regime"])
@@ -171,7 +172,7 @@ def section_e(base):
 
 
 def section_fh(base):
-    print("## F. E1 hierarchical vs flat, other generator seeds (p9f; comment 6)\n")
+    print("## F. E1 hierarchical vs flat, other generator seeds (p9f)\n")
     print("Excess loss (bits/sample above the exact entropy), best-NLL checkpoint, median of 2 seeds. src 0 is P3-C.\n")
     key = lambda r: (r["meta"]["D"], r["meta"]["K_top"], r["args"].get("src_seed", 0), r["meta"]["flat"])
     val = lambda r: r["best_nll"]["excess_bits_per_seq"]
@@ -191,13 +192,14 @@ def section_fh(base):
                     vals.append(f"{median(d[n]):.1f}" if d and n in d else "–")
                 cells.append(" / ".join(vals))
             print(f"| {cfg} | {src} | " + " | ".join(cells) + " |")
-    print("\n## H. Block-flat control (p9h; comment 6)\n")
+    print("\n## H. Block-flat control (p9h)\n")
     print("flat=2: the same level-1 macros as the hierarchical source, random top codewords over them (reuse only at")
     print("level 1). Same entropy as the other two. N_2 = N at which the median excess falls to 2 bits/sample.\n")
 
     def n2(d):
-        c = [(n, -e) for n, e in med_curve(d)]
-        x = n_star(c, -2.0)
+        # log-log interpolation, as in the paper (app:aggregation) and ccl/analyze_e1_cost.py
+        from .analyze_e1_cost import n2 as n2_loglog
+        x = n2_loglog(med_curve(d))
         return fmt_n(x)
     print("| (D, K_top) | N=2^8 hier / block-flat / flat | N=2^10 | N=2^12 | N_2 hier / block-flat / flat |")
     print("|---|---|---|---|---|")

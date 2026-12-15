@@ -1,4 +1,4 @@
-"""Local statistics of E1 sources, hierarchical vs entropy-matched flat (referee comment 6).
+"""Local statistics of E1 sources, hierarchical vs entropy-matched flat.
 
   python -m ccl.analyze_e1_local [--tokens 2000000] [--src_seeds 0,1,2]
 
