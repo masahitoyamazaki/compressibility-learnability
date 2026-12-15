@@ -35,7 +35,7 @@ Generated as in `DATA_GENERATION.md`; seeds fixed (§1.1 there); independent of 
 | validation | `val_` | 1024 | training distribution; used **only** for checkpoint selection (and Protocol I early stopping) |
 | test | (none) | 2048 | training distribution. T-nf: lengths uniform 1..L. T-eq: pairs from test pool (c=33). E1: source samples. Chain: top-level samples only |
 | fixed-length | `fixedL_` | 2048 | T-nf words of length exactly L (seed 77777). Default view for N\* |
-| novel | `novel_` | varies | T-nf / T-eq test examples whose input (everything before the first target token) does not occur in training; size `meta.novel_n` |
+| novel | `novel_` | varies | T-nf / T-eq test examples whose full token sequence (input and target) does not occur in training (equivalent to an unseen input except in the one-word T-eq control, where one word can carry either label); size `meta.novel_n` |
 | novel statements | `gen_` | 2048 | chain source (`--gen_test`), new top-level macros not in training |
 
 Also recorded: `meta.test_overlap_frac`, `meta.<set>_overlap_frac` (fraction of inputs seen in training).

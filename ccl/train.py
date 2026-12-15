@@ -269,7 +269,8 @@ def main(argv=None):
 
     train_keys = {tuple(t) for t, _ in train}
     meta["test_overlap_frac"] = sum(tuple(t) in train_keys for t, _ in test) / len(test)
-    # "novel": test examples whose input never occurs in training (removes memorisation credit)
+    # "novel": test examples whose full sequence (input + target) never occurs in training (removes memorisation credit);
+    # equals "input unseen" whenever the target is determined by the input (not in the one-word T-eq control)
     novel = [ex for ex in test if tuple(ex[0]) not in train_keys]
     if a.task in ("group", "eq") and novel:
         extra_tests["novel"] = novel
