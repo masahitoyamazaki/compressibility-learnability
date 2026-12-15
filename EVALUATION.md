@@ -182,7 +182,7 @@ python mathlib/analyze_graph.py                                # Mathlib statist
 | E1 generator seeds, block-flat (text, appendix) | `runs/p9f`, `p9h` | test excess (`best_nll`) | median of 2 seeds | `analyze_p9.py` |
 | Tab. N\*(L) (`tab:p1`) | `runs/p1` | `fixedL_exact` (`best`); N\* | seed mean, 3 seeds | `analyze_nstar.py` |
 | Fig. N\* (`fig:nstar`) | `runs/p4i`, `p3B` (nf), `p7a`, `p7b`, `p7c` | `fixedL_exact` (`best`); N\* | median | `make_figures.py` |
-| Tab. coverage (`tab:coverage`) | `runs/p1`; `runs/cov` | as above; coverage curves | median | `analyze_cov.py` |
+| Tab. coverage (`tab:coverage`) | `runs/p1`; `runs/cov` | as above; coverage curves | measured: seed mean (Tab. N\*(L)); coverage: median of 3 seeds | `analyze_cov.py` |
 | Tab. LSTM (`tab:lstm`) | `runs/p4a`; Protocol II panel | `fixedL_exact` (`best`); N\* | median of 2–3 seeds | `analyze_p4.py` |
 | Scratchpad (appendix) | `runs/p4e` | answer field of `best.fixedL_field_exact` (teacher-forced; the prefix states are given) | seed mean | `analyze_nstar.py` (field columns) |
 | Single-entry targets (`fig:coord`) | `runs/p8b` + `p10a` (corner, top-only `UT4_center_L*`), `p9g` (weight 1, 2) | `fixedL_exact` (`best`); `meta.fixedL_gen` | median of 6 seeds (corner) or 3 seeds | `analyze_p9.py`, `make_figures.py` |

@@ -93,7 +93,7 @@ with replacement; the whole training set is pre-padded once to its maximum lengt
 not change causal predictions). No epochs, no reshuffling.
 
 ### 2.5 Number of updates S
-- **Protocol II** (packages 3–9): `--steps S --epochs 0 --patience 0`; S fixed (20k; 40k in the
+- **Protocol II** (packages 3–10): `--steps S --epochs 0 --patience 0`; S fixed (20k; 40k in the
   protocol calibration), no early stopping.
 - **Protocol I** (packages 1–2): `--epochs 100 --min_steps S_min --steps S_max --patience p`;
   `S = min(S_max, max(S_min, floor(100·N/128)))`.
@@ -106,7 +106,7 @@ not change causal predictions). No epochs, no reshuffling.
 | 1 | I | S_max 20k, S_min 5k, p 5 |
 | 2 | I | T-eq: S_max 20k, S_min 10k, p 10. Capacity check: S_max 40k, S_min 5k, p 5 (256×6, and 128×4 at N = 2^18, 2^19) |
 | 3 | II | calibration (p3A): 40k, lr ∈ {3e-4, 1e-3, 3e-3}; others 20k |
-| 4–9 | II | 20k |
+| 4–10 | II | 20k |
 
 All packages: `--eval_every 1000`, batch 128, wd 0.1, warmup 200, clip 1.0.
 
@@ -128,6 +128,9 @@ baselines, probes, tables, figures), is specified in **`EVALUATION.md`**.
   NVIDIA MPS, `run_p1.sh`; later via `gpuq.py`, up to ~10 concurrent jobs, `queue/P`).
 - Package 9: 3× NVIDIA RTX A6000 (host `a6000`) via `gpuq_multi.py`.
 - Package 10: the H100 NVL as for packages 1–8 (commands in `runs/p10a/cmds.txt`).
+- Compute: the per-run wall-clock times (`seconds` in the result files) of the 10,830 runs sum to
+  about 1,090 h (about 850 h for packages 1–8 and 10, 240 h for package 9); runs shared GPUs, so
+  dedicated GPU time is smaller.
 - On CUDA: `torch.set_float32_matmul_precision("high")` (TF32); packages 1–8 compile the loss with
   `torch.compile(mode="reduce-overhead")` (`--compile reduce-overhead`), as does package 10, except the LSTM
   runs of package 4; package 9 does not; AdamW

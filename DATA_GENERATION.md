@@ -3,7 +3,7 @@
 This file specifies every dataset used in the paper exactly as the code builds it, so that any
 training / validation / test set can be regenerated token by token from a run's command line.
 It mirrors Appendix E ("Data generation: complete procedures") of `paper/main.tex`; if the two
-disagree, the code (`ccl/data.py`, `ccl/groups.py`, `ccl/train.py`) is authoritative.
+disagree, the code (`ccl/data.py`, `ccl/groups.py`, `ccl/datasets.py`, `ccl/train.py`) is authoritative.
 Model and training: `TRAINING.md` (Appendix F). Evaluation and analysis: `EVALUATION.md` (Appendix G).
 
 **No dataset is stored on disk.** `ccl/train.py` regenerates all data at the start of every run
@@ -19,11 +19,11 @@ Requirements: Python >= 3.8 (`ccl/data.py` uses `math.comb`), PyTorch, NumPy.
 
 | What | Code |
 |---|---|
-| Entry point, seeds, dataset assembly | `ccl/train.py` `main()` (dataset assembly around the `if a.task == ...` branches) |
+| Entry point, seeds, dataset assembly | `ccl/train.py` `main()` (entry point, seeds); `ccl/datasets.py` `build_data` (dataset assembly) |
 | Vocabularies, specials | `ccl/data.py`: `SPECIALS`, `Vocab`, `group_vocab`, `macro_vocab`, `chain_vocab` |
 | E1 library + sampling | `ccl/data.py`: `MacroSource`, `build_macro_dataset`, `sardinas_patterson` |
 | E2 T-nf | `ccl/data.py`: `sample_word`, `make_nf_example`, `target_tokens`, `build_group_dataset` |
-| E2 T-eq | `ccl/data.py`: `eq_pool`, `build_eq_dataset`; `ccl/train.py`: `eq_one_side` |
+| E2 T-eq | `ccl/data.py`: `eq_pool`, `build_eq_dataset`; `ccl/datasets.py`: `eq_one_side` |
 | Groups, normal forms, abelianizations | `ccl/groups.py` (`REGISTRY`, `get_group`) |
 | Chain source | `ccl/data.py`: `ChainSource`, `build_chain_dataset`, `chain_examples`, `ChainSource.novel_tops` |
 | Sweeps (exact command lines per package) | `gpu_sweep_p1.py` … `gpu_sweep_p4.py`, `queue_p4g.py` … `queue_p9.py` |
@@ -40,7 +40,7 @@ else: Python `random.Random(seed)` (Mersenne Twister) everywhere, except T-eq ex
 NumPy `np.random.default_rng(seed)`. A dataset therefore does not depend on anything drawn before it
 (global `random.seed` / `torch.manual_seed` do not affect data).
 
-`s` = run seed (`--seed`, 0/1/2 in sweeps); `σ` = source seed (`--src_seed`, default 0), which fixes
+`s` = run seed (`--seed`, 0/1/2 in sweeps; 3/4/5 for package 10); `σ` = source seed (`--src_seed`, default 0), which fixes
 the macro library of E1 and of the chain source.
 
 | Object | Seed | Size (default) |
@@ -152,7 +152,7 @@ Evaluation: left to right, right multiplication by one generator at a time from 
   For H3 = UT3 this is `(x, z, y)`: word `x0 x1 x0 X1 x1` (= x y x y⁻¹ y) → `2 , 1 , 1`.
 - **BS(1,2)** (`BS12`): letters 0,1 = a^{±1}; 2,3 = t^{±1}. Element = affine map u ↦ 2^k u + q,
   stored `(k, q)` with q an exact dyadic `Fraction`; a^{±1}: q ↦ q ± 2^k; t^{±1}: k ↦ k ± 1.
-  With q = u/2^v in lowest terms, output `k | u / v`.
+  With q = r/2^v in lowest terms, output `k | r / v`.
 - **Z2 ≀ Z** (`Lamplighter`): letters 0 **and** 1 both toggle the lamp at the cursor (a = a⁻¹);
   2,3 move the cursor ±1. Element = (set of lit positions, cursor c); output `c |` then lit positions
   ascending, separated by `,`.
@@ -223,7 +223,7 @@ One-sided control (`--eq_one_side 1`): `<bos> u <sep> label <eos>`.
 
 Parameters: k = 8, depth D, K per intermediate level, K_top = 1024, b slots per definition
 (`--b`), δ references to the level below (`--deep`); default b = 5, δ = 2; thin chains b = 4, δ = 1;
-reuse exponent s_r = 1.25 (`--reuse_s`); top Zipf exponent 1 (`--zipf`); renaming pool size
+reuse exponent s_r = 1.25 (`--reuse_s`; package 5 also runs K = 1024 with s_r = 0.5); top Zipf exponent 1 (`--zipf`); renaming pool size
 `--n_sub` (default 1); `--regime` ∈ {top, all, flat}.
 
 ### 5.1 Library (`ChainSource.__init__`, `_make`)
