@@ -129,7 +129,8 @@ baselines, probes, tables, figures), is specified in **`EVALUATION.md`**.
 - Package 9: 3× NVIDIA RTX A6000 (host `a6000`) via `gpuq_multi.py`.
 - Package 10: the H100 NVL as for packages 1–8 (commands in `runs/p10a/cmds.txt`).
 - On CUDA: `torch.set_float32_matmul_precision("high")` (TF32); packages 1–8 compile the loss with
-  `torch.compile(mode="reduce-overhead")` (`--compile reduce-overhead`), as does package 10; package 9 does not; AdamW
+  `torch.compile(mode="reduce-overhead")` (`--compile reduce-overhead`), as does package 10, except the LSTM
+  runs of package 4; package 9 does not; AdamW
   fused.
 - Data, initialization and batch order are fully determined by the seeds. Runs are **not** bitwise
   reproducible across GPU types / software versions (TF32, nondeterministic CUDA kernels).
