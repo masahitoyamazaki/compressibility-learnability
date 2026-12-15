@@ -1,7 +1,7 @@
 # Is Human Mathematics Learnable Because It Is Compressible? — code and results
 
 Code, run results and reproduction notes for the paper *Is Human Mathematics Learnable Because It Is
-Compressible?* by Tatsuo Azeyanagi and Masahito Yamazaki (preprint; link to be added).
+Compressible?* by Masahito Yamazaki (preprint; link to be added).
 
 - `ccl/`: data generators, model, training and analysis (the package used for every run in the paper).
 - `runs/`: the result JSON of every training run (one file per run, with its full command line), from
