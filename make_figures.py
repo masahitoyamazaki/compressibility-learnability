@@ -158,7 +158,9 @@ def fig_e1():
 # ---------------- Fig: UT4 single-coordinate targets (packages 8, 9)
 def fig_coord():
     D = defaultdict(lambda: defaultdict(list))
-    for f in glob.glob("runs/p9g/*.json") + glob.glob("runs/p8b/UT4_center_*.json"):
+    # corner: top-only runs (UT4_center_L*, not UT4_center_hint_*), seeds 0-2 (package 8) and 3-5 (package 10)
+    for f in (glob.glob("runs/p9g/*.json") + glob.glob("runs/p8b/UT4_center_L*.json")
+              + glob.glob("runs/p10a/UT4_center_L*.json")):
         r = json.load(open(f))
         g = r["meta"]["fixedL_gen"]
         k = (r["args"]["target"], r["args"]["L"])

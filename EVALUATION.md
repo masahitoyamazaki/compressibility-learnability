@@ -185,7 +185,7 @@ python mathlib/analyze_graph.py                                # Mathlib statist
 | Tab. coverage (`tab:coverage`) | `runs/p1`; `runs/cov` | as above; coverage curves | median | `analyze_cov.py` |
 | Tab. LSTM (`tab:lstm`) | `runs/p4a`; Protocol II panel | `fixedL_exact` (`best`); N\* | median of 2–3 seeds | `analyze_p4.py` |
 | Scratchpad (appendix) | `runs/p4e` | answer field of `best.fixedL_field_exact` (teacher-forced; the prefix states are given) | seed mean | `analyze_nstar.py` (field columns) |
-| Single-entry targets (`fig:coord`) | `runs/p8b` (corner), `p9g` (weight 1, 2) | `fixedL_exact` (`best`); `meta.fixedL_gen` | median of 3 seeds | `analyze_p9.py`, `make_figures.py` |
+| Single-entry targets (`fig:coord`) | `runs/p8b` + `p10a` (corner, top-only `UT4_center_L*`), `p9g` (weight 1, 2) | `fixedL_exact` (`best`); `meta.fixedL_gen` | median of 6 seeds (corner) or 3 seeds | `analyze_p9.py`, `make_figures.py` |
 | Tab./Fig. scaffold (`tab:scaffold`, `fig:scaffold`) | `runs/p8a`–`p8d`, `p9a` (top first), `p10a` (top only, seeds 3–5) | `meta.fixedL_gen.top_acc_nonzero` (`best` weights) | median of 3 seeds | `make_figures.py` |
 | Tab. T-eq (`tab:teq`) | `runs/p2eq` | test `exact` (`best`); N\* | seed mean, 3 seeds | `analyze_nstar.py --metric exact` |
 | Tab./Fig. T-eq pipeline vs direct (`tab:teqpipe`, `fig:teqpipe`) | `runs/p9b`, `p9c` (one-sided control) | `meta.eq_pipe.acc` (pipeline), test `exact` (direct) | median of 3 seeds | `analyze_p9.py`, `make_figures.py` |
