@@ -38,12 +38,15 @@ def build_data(a):
         G = get_group(a.group)
         vocab = group_vocab()
         tg = a.target
-        train = build_group_dataset(G, a.n_train, a.L, 10_000 + a.seed, vocab, bool(a.fixed_length), tg)
-        val = build_group_dataset(G, a.n_val, a.L, 55_555, vocab, bool(a.fixed_length), tg)
-        test = build_group_dataset(G, a.n_test, a.L, 99_999, vocab, bool(a.fixed_length), tg)
+        pos = bool(getattr(a, "positive", 0))   # words over the generators only (positive monoid)
+        train = build_group_dataset(G, a.n_train, a.L, 10_000 + a.seed, vocab, bool(a.fixed_length), tg, pos)
+        val = build_group_dataset(G, a.n_val, a.L, 55_555, vocab, bool(a.fixed_length), tg, pos)
+        test = build_group_dataset(G, a.n_test, a.L, 99_999, vocab, bool(a.fixed_length), tg, pos)
         # extra test set: words of length exactly L (the hardest, least-overlapping slice)
-        extra_tests = {"fixedL": build_group_dataset(G, a.n_test, a.L, 77_777, vocab, True, tg)}
+        extra_tests = {"fixedL": build_group_dataset(G, a.n_test, a.L, 77_777, vocab, True, tg, pos)}
         meta.update(group=G.name, growth=G.growth, degree=G.degree, n_gens=G.n_gens, target=tg)
+        if pos:
+            meta["positive"] = 1
         entropy_bits_per_seq = 0.0  # targets are deterministic functions of inputs
     elif a.task == "eq":
         G = get_group(a.group)

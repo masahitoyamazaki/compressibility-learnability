@@ -32,7 +32,7 @@ Generated as in `DATA_GENERATION.md`; seeds fixed (§1.1 there); independent of 
 
 | Set | JSON prefix | Size | Content |
 |---|---|---|---|
-| validation | `val_` | 1024 | training distribution; used **only** for checkpoint selection (and Protocol I early stopping) |
+| validation | `val_` | 1024 | training distribution; used **only** for checkpoint selection (and early stopping in the early-stopping protocol) |
 | test | (none) | 2048 | training distribution. T-nf: lengths uniform 1..L. T-eq: pairs from test pool (c=33). E1: source samples. Chain: top-level samples only |
 | fixed-length | `fixedL_` | 2048 | T-nf words of length exactly L (seed 77777). Default view for N\* |
 | novel | `novel_` | varies | T-nf / T-eq test examples whose full token sequence (input and target) does not occur in training (equivalent to an unseen input except in the one-word T-eq control, where one word can carry either label); size `meta.novel_n` |
@@ -183,7 +183,7 @@ python mathlib/analyze_graph.py                                # Mathlib statist
 | Tab. N\*(L) (`tab:p1`) | `runs/p1` | `fixedL_exact` (`best`); N\* | seed mean, 3 seeds | `analyze_nstar.py` |
 | Fig. N\* (`fig:nstar`) | `runs/p4i`, `p3B` (nf), `p7a`, `p7b`, `p7c` | `fixedL_exact` (`best`); N\* | median | `make_figures.py` |
 | Tab. coverage (`tab:coverage`) | `runs/p1`; `runs/cov` | as above; coverage curves | measured: seed mean (Tab. N\*(L)); coverage: median of 3 seeds | `analyze_cov.py` |
-| Tab. LSTM (`tab:lstm`) | `runs/p4a`; Protocol II panel | `fixedL_exact` (`best`); N\* | median of 2–3 seeds | `analyze_p4.py` |
+| Tab. LSTM (`tab:lstm`) | `runs/p4a`; fixed-step panel | `fixedL_exact` (`best`); N\* | median of 2–3 seeds | `analyze_p4.py` |
 | Scratchpad (appendix) | `runs/p4e` | answer field of `best.fixedL_field_exact` (teacher-forced; the prefix states are given) | seed mean | `analyze_nstar.py` (field columns) |
 | Single-entry targets (`fig:coord`) | `runs/p8b` + `p10a` (corner, top-only `UT4_center_L*`), `p9g` (weight 1, 2) | `fixedL_exact` (`best`); `meta.fixedL_gen` | median of 6 seeds (corner) or 3 seeds | `analyze_p9.py`, `make_figures.py` |
 | Tab./Fig. scaffold (`tab:scaffold`, `fig:scaffold`) | `runs/p8a`–`p8d`, `p9a` (top first), `p10a` (top only, seeds 3–5) | `meta.fixedL_gen.top_acc_nonzero` (`best` weights) | median of 3 seeds | `make_figures.py` |
@@ -192,6 +192,9 @@ python mathlib/analyze_graph.py                                # Mathlib statist
 | Tab. chain (`tab:chain`), Fig. chain left | `runs/p4h` | test excess (`best_nll`) | median of 2 seeds | `analyze_p5.py`-style, `make_figures.py` |
 | Chain source, other library seeds (appendix) | `runs/p9e` | `gen_nll_bits_per_seq` (`best_nll`) | median of 2 seeds | `analyze_p9.py` |
 | Tab. chaingen (`tab:chaingen`), Fig. chain right | `runs/p6` | `gen_nll_bits_per_seq` (`best_nll`); ref. `meta.gen_ref_bits` | median of 2 seeds | `make_figures.py` |
+| Tab. scale (`tab:scale`) | `runs/c6` (512×8, 768×12); 128×4: `p3B`, `p4i`, `p7d`, `p8a`–`p8c`, `p9b`, `p4probe` | `fixedL_exact` (`best`); N\*; `meta.fixedL_gen.top_acc_nonzero` | median of 3 seeds (128×4: repeated runs of a seed pooled) | (median-seed `nstar_table`) |
+| Tab. positive monoids (`tab:positive`) | `runs/p12`; groups as in Tab. scale (`p4i` for Z4) | `fixedL_exact` (`best`); N\* | median of 3 seeds (2 for Z4 groups) | `analyze_p12_p13.py` |
+| Tab. chain at 25M (`tab:scalechain`) | `runs/p6`, `runs/c6chain` | `gen_nll_bits_per_seq` (`best_nll`) | median of 2 seeds | `analyze_p12_p13.py` |
 | Tab. protocol (`tab:protocol`) | `runs/p1`, `p3A` | `fixedL_exact` (`best`); N\* | median | `analyze_p3.py` |
 | Tab. capacity (`tab:cap`) | `runs/p1`, `p2cap` | `fixedL_exact` (`best`); N\* | median of 3 seeds | (median-seed `nstar_table`) |
 | Probes (text, §"Supervising the lower layers") | `runs/p4probe`, `p8probe` (`.pt`, not in the repository) | R² | median over seeds | `probe_ut4.py`; values in `runs/p8probe_table.md` |

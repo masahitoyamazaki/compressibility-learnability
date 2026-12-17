@@ -204,6 +204,8 @@ def main(argv=None):
     p.add_argument("--target", default="nf",
                    help="T-nf output variant (UT_n only for non-nf)")
     p.add_argument("--fixed_length", type=int, default=0)
+    p.add_argument("--positive", type=int, default=0,
+                   help="T-nf: 1 = words over the generators only (positive monoid, no inverse letters)")
     # macro source
     p.add_argument("--k", type=int, default=8)
     p.add_argument("--K", type=int, default=16)

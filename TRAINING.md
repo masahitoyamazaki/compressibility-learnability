@@ -93,9 +93,9 @@ with replacement; the whole training set is pre-padded once to its maximum lengt
 not change causal predictions). No epochs, no reshuffling.
 
 ### 2.5 Number of updates S
-- **Protocol II** (packages 3–10): `--steps S --epochs 0 --patience 0`; S fixed (20k; 40k in the
+- **Fixed-step protocol** (packages 3–13; called Protocol II in earlier versions): `--steps S --epochs 0 --patience 0`; S fixed (20k; 40k in the
   protocol calibration), no early stopping.
-- **Protocol I** (packages 1–2): `--epochs 100 --min_steps S_min --steps S_max --patience p`;
+- **Early-stopping protocol** (packages 1–2; called Protocol I in earlier versions): `--epochs 100 --min_steps S_min --steps S_max --patience p`;
   `S = min(S_max, max(S_min, floor(100·N/128)))`.
   Early stopping: at an evaluation with update ≥ S_min, stop if validation exact match has not
   **strictly** improved for p consecutive evaluations, or if it is ≥ 0.999.
@@ -103,10 +103,12 @@ not change causal predictions). No epochs, no reshuffling.
 
 | Package | Protocol | Settings |
 |---|---|---|
-| 1 | I | S_max 20k, S_min 5k, p 5 |
-| 2 | I | T-eq: S_max 20k, S_min 10k, p 10. Capacity check: S_max 40k, S_min 5k, p 5 (256×6, and 128×4 at N = 2^18, 2^19) |
-| 3 | II | calibration (p3A): 40k, lr ∈ {3e-4, 1e-3, 3e-3}; others 20k |
-| 4–10 | II | 20k |
+| 1 | early-stopping | S_max 20k, S_min 5k, p 5 |
+| 2 | early-stopping | T-eq: S_max 20k, S_min 10k, p 10. Capacity check: S_max 40k, S_min 5k, p 5 (256×6, and 128×4 at N = 2^18, 2^19) |
+| 3 | fixed-step | calibration (p3A): 40k, lr ∈ {3e-4, 1e-3, 3e-3}; others 20k |
+| 4–10, 12 | fixed-step | 20k (package 12: `--positive 1`) |
+| 11 | fixed-step | 20k; lr 1e-3 (512×8), 3e-4 (768×12); calibration (c6cal): lr ∈ {1e-4, 3e-4, 1e-3} |
+| 13 | fixed-step | 20k; 512×8, lr 1e-3 (chain source) |
 
 All packages: `--eval_every 1000`, batch 128, wd 0.1, warmup 200, clip 1.0.
 
@@ -128,12 +130,16 @@ baselines, probes, tables, figures), is specified in **`EVALUATION.md`**.
   NVIDIA MPS, `run_p1.sh`; later via `gpuq.py`, up to ~10 concurrent jobs, `queue/P`).
 - Package 9: 3× NVIDIA RTX A6000 (host `a6000`) via `gpuq_multi.py`.
 - Package 10: the H100 NVL as for packages 1–8 (commands in `runs/p10a/cmds.txt`).
-- Compute: the per-run wall-clock times (`seconds` in the result files) of the 10,830 runs sum to
-  about 1,090 h (about 850 h for packages 1–8 and 10, 240 h for package 9); runs shared GPUs, so
+- Package 11 (scale check, `queue_c6.py`): the calibration and 300 of the 768×12 runs on the H100 NVL;
+  the 512×8 runs and the other 60 768×12 runs (seed 2 of five configurations) on the A6000s.
+- Package 12 (positive monoids, `queue_p12.py`): the H100 NVL.
+- Package 13 (chain source at 512×8, `queue_c6chain.py`): seed 0 on the H100 NVL, seed 1 on the A6000s.
+- Compute: the per-run wall-clock times (`seconds` in the result files) of the 12,010 runs sum to
+  about 2,410 h (about 870 h for packages 1–8, 10 and 12, 240 h for package 9, 1,000 h for package 11, 300 h for package 13); runs shared GPUs, so
   dedicated GPU time is smaller.
 - On CUDA: `torch.set_float32_matmul_precision("high")` (TF32); packages 1–8 compile the loss with
-  `torch.compile(mode="reduce-overhead")` (`--compile reduce-overhead`), as does package 10, except the LSTM
-  runs of package 4; package 9 does not; AdamW
+  `torch.compile(mode="reduce-overhead")` (`--compile reduce-overhead`), as do packages 10 and 12, the calibration and 768×12 runs of package 11 on the H100 and seed 0 of package 13, except the LSTM
+  runs of package 4; package 9 and the A6000 runs of packages 11 and 13 do not; AdamW
   fused.
 - Data, initialization and batch order are fully determined by the seeds. Runs are **not** bitwise
   reproducible across GPU types / software versions (TF32, nondeterministic CUDA kernels).
@@ -154,7 +160,7 @@ baselines, probes, tables, figures), is specified in **`EVALUATION.md`**.
 ## 6. Reproducing a run
 
 ```bash
-# from the repository root; one Protocol II T-nf run (package 3 calibration cell UT4, L=16, N=2^15, seed 0)
+# from the repository root; one fixed-step T-nf run (package 3 calibration cell UT4, L=16, N=2^15, seed 0)
 python -m ccl.train --task group --group UT4 --L 16 --n_train 32768 --lr 1e-3 --steps 40000 \
   --eval_every 1000 --patience 0 --epochs 0 --seed 0 --device cuda --compile reduce-overhead --out run.json
 # a whole package: generate its queue and run it

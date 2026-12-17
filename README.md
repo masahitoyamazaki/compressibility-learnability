@@ -27,6 +27,7 @@ Compressible?* by Masahito Yamazaki (preprint; link to be added).
 | `ccl/analyze.py` | Tables, N\*(L) estimates and figures for a run directory. |
 | `ccl/analyze_e1_cost.py` | E1: N_2, the integrated learning curve C and their scaling with the description length (`runs/e1_cost.md`). |
 | `ccl/analyze_p9.py` | Package-9 tables (`runs/p9_tables.md`). |
+| `ccl/analyze_p12_p13.py` | Package-12 (positive monoids) and package-13 (chain source at 25M) tables. |
 | `DATA_GENERATION.md` | Complete, reproducible data-generation procedures (paper appendix on data generation). |
 | `TRAINING.md` | Complete model and training procedures (paper appendix on model and training). |
 | `EVALUATION.md` | Complete evaluation, selection, aggregation and table/figure sources (paper appendix on evaluation). |
@@ -35,7 +36,9 @@ Compressible?* by Masahito Yamazaki (preprint; link to be added).
 | `make_sweep.py` | Full sweep, emitted as one command per line. |
 | `gpuq_multi.py` | Minimal multi-GPU job runner (one command per line in `queue/*.txt`; resumable). Used on a6000 for packages 9 and C6. |
 | `queue_p9.py` | Writes the package-9 job files. Package 10 (`runs/p10a`) lists its commands in `runs/p10a/cmds.txt`. |
-| `queue_c6.py` | Writes the C6 (larger-model) job files. |
+| `queue_c6.py` | Writes the C6 (larger-model) job files (package 11). |
+| `queue_p12.py` | Writes the package-12 job files (T-nf on positive monoids). |
+| `queue_c6chain.py` | Writes the package-13 job files (chain source at 512×8). |
 | `check_eq_leak.py` | Majority-label lookup that bounds how much of the T-eq label is visible in one word. |
 
 ## Setup

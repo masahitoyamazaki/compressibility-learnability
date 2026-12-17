@@ -2,7 +2,7 @@
 
 **Short version.** There are no stored training files behind the runs. `ccl.train` generates every
 dataset when it starts, from the run arguments and fixed random seeds, and the result is identical on
-every machine. For convenience, the datasets of all runs in the paper (packages 1–10) have also been written
+every machine. For convenience, the datasets of all 12,010 runs in the paper (packages 1–13) have also been written
 out as readable files (see "Exported datasets" below). You can also write any dataset yourself with
 `ccl.export_data`.
 
@@ -25,7 +25,7 @@ The data arguments for each task:
 
 | `--task` | Data arguments |
 |---|---|
-| `group` (E2, T-nf) | `--group --L --target --fixed_length` |
+| `group` (E2, T-nf) | `--group --L --target --fixed_length --positive` |
 | `eq` (E2, T-eq) | `--group --L --pool_pairs --eq_one_side` |
 | `macro` (E1) | `--D --m --K --K_top --k --n_top --zipf --flat --src_seed` |
 | `chain` (Mathlib-like) | `--D --K --K_top --k --b --deep --reuse_s --zipf --n_sub --regime --src_seed --gen_test` |
@@ -43,7 +43,7 @@ for `group`, `macro` and `chain`; it does not hold for `eq`.
 
 ## Exported datasets
 
-**Location:** the exported files (1.7 GB compressed) will be deposited on Zenodo; the DOI will be
+**Location:** the exported files (2.0 GB compressed) will be deposited on Zenodo; the DOI will be
 given in `README.md`. Until then, every dataset can be regenerated with `ccl.export_data`.
 
 One directory per data configuration:

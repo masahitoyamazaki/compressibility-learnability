@@ -149,8 +149,12 @@ def build_eq_dataset(pool, n: int, seed: int, vocab: Vocab):
     return data
 
 
-def sample_word(rng: random.Random, n_gens: int, L: int, fixed_length: bool) -> List[int]:
+def sample_word(rng: random.Random, n_gens: int, L: int, fixed_length: bool, positive: bool = False) -> List[int]:
+    """Letters uniform over S and S^-1 (letter 2i = generator i, 2i+1 = its inverse). With positive=True only
+    the generators are used (words of the positive monoid, no cancellation); the default path is unchanged."""
     n = L if fixed_length else rng.randint(1, L)
+    if positive:
+        return [2 * rng.randrange(n_gens) for _ in range(n)]
     return [rng.randrange(2 * n_gens) for _ in range(n)]
 
 
@@ -234,11 +238,11 @@ def make_nf_example(G: Group, word: List[int], vocab: Vocab, target: str = "nf")
 
 
 def build_group_dataset(G: Group, n: int, L: int, seed: int, vocab: Vocab,
-                        fixed_length: bool = False, target: str = "nf"):
+                        fixed_length: bool = False, target: str = "nf", positive: bool = False):
     rng = random.Random(seed)
     data = []
     for _ in range(n):
-        w = sample_word(rng, G.n_gens, L, fixed_length)
+        w = sample_word(rng, G.n_gens, L, fixed_length, positive)
         data.append(make_nf_example(G, w, vocab, target))
     return data
 

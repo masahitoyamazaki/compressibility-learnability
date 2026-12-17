@@ -37,9 +37,9 @@ from .datasets import build_data
 DEFAULTS = dict(task="group", pool_pairs=1 << 18, cache_dir="runs/cache", group="Z2", L=32, target="nf",
                 fixed_length=0, k=8, K=16, K_top=0, m=3, D=2, zipf=1.0, n_top=8, flat=0, b=5, deep=2,
                 reuse_s=1.25, gen_test=0, n_sub=1, regime="top", src_seed=0, n_train=4096, n_test=2048,
-                n_val=1024, seed=0, eq_one_side=0)
+                n_val=1024, seed=0, eq_one_side=0, positive=0)
 # the arguments that determine the data, per task (n_train and seed are handled separately)
-KEYS = {"group": ["group", "L", "target", "fixed_length", "n_val", "n_test"],
+KEYS = {"group": ["group", "L", "target", "fixed_length", "positive", "n_val", "n_test"],
         "eq": ["group", "L", "pool_pairs", "eq_one_side", "n_val", "n_test"],
         "chain": ["D", "K", "K_top", "k", "b", "deep", "reuse_s", "zipf", "n_sub", "regime", "src_seed",
                   "gen_test", "n_val", "n_test"],
@@ -63,7 +63,7 @@ def config_name(key):
     task, *kv = key
     short = {"fixed_length": "fixL", "pool_pairs": "pool", "eq_one_side": "oneside", "src_seed": "src",
              "reuse_s": "reuse", "gen_test": "gen"}
-    return "_".join(f"{short.get(k, k)}{v}" for k, v in kv if k not in ("n_val", "n_test")
+    return "_".join(f"{short.get(k, k)}{v}" for k, v in kv if k not in ("n_val", "n_test", "positive")
                     or v != DEFAULTS[k])
 
 
